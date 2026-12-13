@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Blanc Conditions minimales 01 | AST Prep 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,550;9..144,650&family=JetBrains+Mono:wght@500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/css/app.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">AST Prep <span>2027</span></div>
+      <nav class="nav">
+        <a href="../../index.html">Accueil</a>
+        <a class="active" href="../index.html">TAGE MAGE</a>
+        <a href="../../toeic/index.html">TOEIC</a>
+        <a href="../../plan.html">Plan</a>
+      </nav>
+    </header>
+
+    <div class="session-header">
+      <div>
+        <h1 style="font-family:var(--font-display);margin:0 0 .35rem">Blanc Conditions minimales 01</h1>
+        <p style="margin:0;color:var(--slate)">15 questions · 20 min · rappels A–E sous chaque énoncé si besoin → vois la leçon</p>
+      </div>
+      <div class="timer" id="timer">20:00</div>
+    </div>
+
+    <div class="panel" style="margin-bottom:1rem">
+      <p style="margin:0 0 .5rem;font-size:.92rem;color:var(--slate)">
+        <strong>A</strong> = (1) seule · <strong>B</strong> = (2) seule · <strong>C</strong> = les deux ensemble ·
+        <strong>D</strong> = chacune seule · <strong>E</strong> = insuffisant même ensemble
+      </p>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+        <button class="btn btn-primary" id="start-session" type="button">1. Démarrer</button>
+        <button class="btn" id="submit-session" type="button" disabled>2. Corriger</button>
+        <a class="btn btn-ghost" href="index.html">← Leçon CM</a>
+      </div>
+    </div>
+
+    <form id="quiz-form"></form>
+    <div class="scorebox" id="scorebox"></div>
+  </div>
+  <script src="../../assets/js/app.js"></script>
+  <script>
+    const CHOICES = [
+      "A — (1) seule suffit",
+      "B — (2) seule suffit",
+      "C — (1)+(2) nécessaires ensemble",
+      "D — chacune suffit seule",
+      "E — insuffisant même ensemble"
+    ];
+
+    const QUESTIONS = [
+      {
+        topic: "Pourcentages",
+        prompt: "Le prix d’un article a augmenté. De quel pourcentage a-t-il augmenté ?<br><br>(1) Le prix est passé de 80 € à 100 €.<br>(2) L’augmentation est de 20 €.",
+        choices: CHOICES,
+        answer: 0,
+        explanation: "(1) seule : (100−80)/80 = 25 % → unique. (2) seule : 20 € d’augmentation sans prix de départ → % inconnu. → <strong>A</strong>."
+      },
+      {
+        topic: "Équations",
+        prompt: "Quelle est la valeur de x ?<br><br>(1) 2x + 6 = 18<br>(2) x/3 = 2",
+        choices: CHOICES,
+        answer: 3,
+        explanation: "(1) ⇒ x=6. (2) ⇒ x=6. Chaque info suffit seule. → <strong>D</strong>."
+      },
+      {
+        topic: "Moyennes",
+        prompt: "Quelle est la moyenne de a et b ?<br><br>(1) a + b = 30<br>(2) a − b = 10",
+        choices: CHOICES,
+        answer: 0,
+        explanation: "Moyenne = (a+b)/2. (1) seule suffit (moy=15). (2) seule ne donne pas a+b. → <strong>A</strong>."
+      },
+      {
+        topic: "Vitesses",
+        prompt: "Combien de temps faut-il pour parcourir 120 km ?<br><br>(1) La vitesse est constante et égale à 60 km/h.<br>(2) Le trajet dure autant que 2 heures de marche à 4 km/h.",
+        choices: CHOICES,
+        answer: 3,
+        explanation: "(1) : t=120/60=2 h. (2) : 2×(distance marche) n’aide pas directement… Attends : « dure autant que 2 heures de marche » = durée = 2 h. Donc (2) donne aussi t=2 h. → <strong>D</strong>."
+      },
+      {
+        topic: "Âges",
+        prompt: "Quel est l’âge actuel de Léa ?<br><br>(1) Dans 4 ans, Léa aura le double de l’âge qu’elle avait il y a 4 ans.<br>(2) Léa a 3 ans de plus que Sam, qui a 9 ans.",
+        choices: CHOICES,
+        answer: 3,
+        explanation: "(1) : L+4 = 2(L−4) ⇒ L+4=2L−8 ⇒ L=12. (2) : L=9+3=12. → <strong>D</strong>."
+      },
+      {
+        topic: "Divisibilité",
+        prompt: "L’entier n est-il divisible par 6 ?<br><br>(1) n est divisible par 2.<br>(2) n est divisible par 3.",
+        choices: CHOICES,
+        answer: 2,
+        explanation: "Divisible par 6 ⇔ par 2 et par 3. Chaque info seule est insuffisante ; ensemble oui. → <strong>C</strong>."
+      },
+      {
+        topic: "Géo",
+        prompt: "Quelle est l’aire d’un rectangle ?<br><br>(1) Le périmètre vaut 40.<br>(2) La longueur vaut 12.",
+        choices: CHOICES,
+        answer: 2,
+        explanation: "(1) : 2(L+l)=40 ⇒ L+l=20, aire indéterminée. (2) : L=12 sans l. Ensemble : l=8, aire=96. → <strong>C</strong>."
+      },
+      {
+        topic: "Pourcentages",
+        prompt: "Un prix TTC est-il supérieur à 120 € ?<br><br>(1) Le HT est 100 € et la TVA est 20 %.<br>(2) Le TTC vaut 1,2 × HT et HT = 95 €.",
+        choices: CHOICES,
+        answer: 3,
+        explanation: "(1) : TTC=120 → « supérieur à 120 ? » → Non (déterminé). (2) : TTC=114 → Non (déterminé). → <strong>D</strong>."
+      },
+      {
+        topic: "Systèmes",
+        prompt: "Combien coûtent 1 stylo et 1 cahier ensemble ?<br><br>(1) 2 stylos + 2 cahiers = 16 €.<br>(2) 3 stylos coûtent 12 €.",
+        choices: CHOICES,
+        answer: 0,
+        explanation: "(1) : 2(s+c)=16 ⇒ s+c=8. Suffit. (2) : donne s seulement. → <strong>A</strong>."
+      },
+      {
+        topic: "Parité",
+        prompt: "x est-il pair ?<br><br>(1) x + 1 est impair.<br>(2) x = 2k pour un entier k.",
+        choices: CHOICES,
+        answer: 3,
+        explanation: "(1) : x+1 impair ⇒ x pair. (2) : définition du pair. → <strong>D</strong>."
+      },
+      {
+        topic: "Vitesses",
+        prompt: "Deux villes A et B. Quelle est la distance AB ?<br><br>(1) En roulant à 90 km/h on met 2 h.<br>(2) En roulant à 60 km/h on met 3 h.",
+        choices: CHOICES,
+        answer: 3,
+        explanation: "(1) : 180 km. (2) : 180 km. → <strong>D</strong>."
+      },
+      {
+        topic: "Équations",
+        prompt: "Quelle est la valeur de y ?<br><br>(1) y² = 49<br>(2) y &gt; 0",
+        choices: CHOICES,
+        answer: 2,
+        explanation: "(1) : y=7 ou y=−7 (pas unique). (2) seule : infinité. Ensemble : y=7. → <strong>C</strong>."
+      },
+      {
+        topic: "Proportions",
+        prompt: "Dans un mélange de 20 L, quelle est la quantité de jus A ?<br><br>(1) Le mélange est 40 % de jus A.<br>(2) Il y a 12 L de jus B.",
+        choices: CHOICES,
+        answer: 3,
+        explanation: "(1) : 0,4×20=8 L. (2) : A=20−12=8 L. → <strong>D</strong>."
+      },
+      {
+        topic: "Insuffisance",
+        prompt: "Quel est le produit xy ?<br><br>(1) x + y = 10<br>(2) x − y = 2",
+        choices: CHOICES,
+        answer: 2,
+        explanation: "Avec (1)+(2) : x=6, y=4, produit=24. Aucune seule ne fixe le produit (ex. pour (1) : 1×9≠2×8). → <strong>C</strong>. Attention : ici ensemble suffit → C pas E."
+      },
+      {
+        topic: "Insuffisance",
+        prompt: "Quelle est la valeur de n (entier) ?<br><br>(1) n &gt; 5<br>(2) n &lt; 8",
+        choices: CHOICES,
+        answer: 4,
+        explanation: "Ensemble : n=6 ou 7 → pas unique. → <strong>E</strong>."
+      }
+    ];
+
+    // Fix Q8: I initially wrote A then changed to D in explanation - answer index 3 is D. Good.
+    // Fix Q4 explanation text was messy but answer D is correct.
+    // Q14 answer C (index 2) - good
+    // Q15 answer E (index 4) - good
+
+    AST.initQuiz({
+      questions: QUESTIONS,
+      track: "tage",
+      module: "conditions",
+      timerSec: 20 * 60,
+      formId: "quiz-form",
+      timerId: "timer",
+      scoreId: "scorebox"
+    });
+  </script>
+</body>
+</html>

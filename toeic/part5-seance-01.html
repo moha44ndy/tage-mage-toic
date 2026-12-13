@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TOEIC Part 5 — Séance 1 | AST Prep 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,550;9..144,650&family=JetBrains+Mono:wght@500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/app.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">AST Prep <span>2027</span></div>
+      <nav class="nav">
+        <a href="../index.html">Dashboard</a>
+        <a href="../tage-mage/index.html">TAGE MAGE</a>
+        <a class="active" href="index.html">TOEIC</a>
+        <a href="../plan.html">Plan</a>
+      </nav>
+    </header>
+
+    <div class="session-header">
+      <div>
+        <h1 style="font-family:var(--font-display);margin:0 0 .35rem">TOEIC Part 5 — Séance 1</h1>
+        <p style="margin:0;color:var(--slate)">12 incomplete sentences · 10 minutes · corrections après soumission</p>
+      </div>
+      <div class="timer" id="timer">10:00</div>
+    </div>
+
+    <div class="panel" style="margin-bottom:1rem">
+      <p style="margin:0 0 .8rem">Démarrer le chrono, répondre, puis corriger. Objectif séance : <strong>≥ 10/12</strong> ou fiche claire des pièges ratés.</p>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+        <button class="btn btn-primary" id="start-session" type="button">Start</button>
+        <button class="btn" id="submit-session" type="button" disabled>Check &amp; save</button>
+      </div>
+    </div>
+
+    <form id="quiz-form"></form>
+    <div class="scorebox" id="scorebox"></div>
+  </div>
+  <script src="../assets/js/app.js"></script>
+  <script>
+    const QUESTIONS = [
+      {
+        topic: "Tenses",
+        prompt: "The quarterly report _____ by the finance team before the board meeting last Monday.",
+        choices: ["was completed", "has completed", "is completing", "will complete"],
+        answer: 0,
+        explanation: "Past passive with a finished time marker (<em>last Monday</em>) → <strong>was completed</strong>."
+      },
+      {
+        topic: "Subject-verb",
+        prompt: "Neither the managers nor the director _____ available for comment.",
+        choices: ["are", "is", "were", "have been"],
+        answer: 1,
+        explanation: "With <em>neither…nor</em>, the verb agrees with the closest subject: <em>director</em> (singular) → <strong>is</strong>."
+      },
+      {
+        topic: "Prepositions",
+        prompt: "Please submit your invoice _____ Friday at the latest.",
+        choices: ["until", "by", "during", "since"],
+        answer: 1,
+        explanation: "Deadline = <strong>by</strong> Friday. <em>Until</em> marks a continuing state, not a submission deadline."
+      },
+      {
+        topic: "Word form",
+        prompt: "The CEO emphasized the _____ of transparent communication with investors.",
+        choices: ["important", "importance", "importantly", "import"],
+        answer: 1,
+        explanation: "After <em>the</em>, you need a noun → <strong>importance</strong>."
+      },
+      {
+        topic: "Connectors",
+        prompt: "Sales rose in Asia; _____, demand in Europe remained flat.",
+        choices: ["therefore", "however", "moreover", "likewise"],
+        answer: 1,
+        explanation: "Contrast between Asia and Europe → <strong>however</strong>."
+      },
+      {
+        topic: "Conditionals",
+        prompt: "If the supplier _____ the components tomorrow, assembly can start on Thursday.",
+        choices: ["delivers", "will deliver", "delivered", "would deliver"],
+        answer: 0,
+        explanation: "First conditional: If + present, will/can + base. → <strong>delivers</strong>."
+      },
+      {
+        topic: "Pronouns",
+        prompt: "The committee has published _____ recommendations on remote work.",
+        choices: ["its", "their", "it's", "theirs"],
+        answer: 0,
+        explanation: "In formal/business English, <em>committee</em> is often singular → <strong>its</strong>."
+      },
+      {
+        topic: "Comparatives",
+        prompt: "This year’s margins are _____ than those recorded in 2024.",
+        choices: ["high", "higher", "highest", "more high"],
+        answer: 1,
+        explanation: "Comparison with <em>than</em> → comparative <strong>higher</strong>."
+      },
+      {
+        topic: "Articles",
+        prompt: "Ms. Okonkwo was appointed _____ head of corporate development.",
+        choices: ["a", "an", "the", "— (no article)"],
+        answer: 3,
+        explanation: "Unique roles after verbs like <em>appoint / elect / name</em> often take <strong>no article</strong>: appointed head of…"
+      },
+      {
+        topic: "Modals",
+        prompt: "Employees _____ wear safety equipment when entering the lab.",
+        choices: ["can", "might", "must", "could"],
+        answer: 2,
+        explanation: "Obligation / regulation → <strong>must</strong>."
+      },
+      {
+        topic: "Countability",
+        prompt: "There is _____ evidence to support the revised forecast.",
+        choices: ["few", "many", "little", "several"],
+        answer: 2,
+        explanation: "<em>Evidence</em> is uncountable → <strong>little</strong> (not few/many/several)."
+      },
+      {
+        topic: "Passive",
+        prompt: "New compliance guidelines _____ next quarter.",
+        choices: ["will introduce", "will be introduced", "are introducing", "have introduced"],
+        answer: 1,
+        explanation: "Guidelines receive the action → future passive <strong>will be introduced</strong>."
+      }
+    ];
+
+    AST.initQuiz({
+      questions: QUESTIONS,
+      track: "toeic",
+      module: "part5",
+      timerSec: 10 * 60,
+      formId: "quiz-form",
+      timerId: "timer",
+      scoreId: "scorebox"
+    });
+  </script>
+</body>
+</html>

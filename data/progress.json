@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-13T19:05:00+01:00",
+  "lessons": {},
+  "sessions": [
+    {
+      "at": "2026-12-13T19:05:00+01:00",
+      "track": "tage",
+      "module": "calcul",
+      "source": "seance-01",
+      "score": 8,
+      "total": 10,
+      "pct": 80,
+      "durationSec": 543,
+      "mistakes": [
+        { "q": 2, "topic": "Pourcentages", "chosen": "C", "answer": "B" },
+        { "q": 4, "topic": "Vitesses", "chosen": "A", "answer": "B" }
+      ]
+    }
+  ],
+  "subtests": {
+    "calcul": { "attempts": 1, "best": 80, "last": 80, "weakTopics": ["Pourcentages", "Vitesses"] },
+    "comprehension": { "attempts": 0, "best": null, "last": null, "weakTopics": [] },
+    "raisonnement": { "attempts": 0, "best": null, "last": null, "weakTopics": [] },
+    "conditions": { "attempts": 0, "best": null, "last": null, "weakTopics": [] },
+    "expression": { "attempts": 0, "best": null, "last": null, "weakTopics": [] },
+    "logique": { "attempts": 0, "best": null, "last": null, "weakTopics": [] }
+  },
+  "toeic": {
+    "part5": { "attempts": 0, "best": null, "last": null }
+  },
+  "targets": {
+    "tageMage": 400,
+    "toeic": 900,
+    "confirmed": false
+  },
+  "chatNotes": {
+    "divisibility": {
+      "miniExoABC": "A correct; C d’abord faux (372 aussi ÷4) puis corrigé; B seulement ÷4 — confirmé",
+      "exo1584div8": "en attente de réponse"
+    }
+  }
+}

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AST Prep 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,550;9..144,650&family=JetBrains+Mono:wght@500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/app.css" />
+</head>
+<body data-page="dashboard">
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">AST Prep <span>2027</span></div>
+      <nav class="nav">
+        <a class="active" href="index.html">Accueil</a>
+        <a href="tage-mage/index.html">TAGE MAGE</a>
+        <a href="toeic/index.html">TOEIC</a>
+        <a href="plan.html">Plan</a>
+      </nav>
+    </header>
+
+    <section class="panel">
+      <h1>Par où commencer ?</h1>
+      <p class="lede">
+        J’ai créé <strong>des leçons (méthodes)</strong> et <strong>des exercices chronométrés</strong>.
+        Ce n’est pas le PDF du manuel : c’est un guide + quiz pour t’entraîner.
+        Fais les étapes dans l’ordre.
+      </p>
+    </section>
+
+    <section class="grid-2" style="margin-top:1rem">
+      <div class="card" style="border-color:#c45c26;border-width:2px">
+        <div class="kicker">Étape 1 · Leçon</div>
+        <h3>Lire les méthodes Calcul</h3>
+        <p>
+          Texte simple : pourcentages, proportionnalité, vitesses, astuces.
+          <strong>Pas de QCM ici</strong> — juste comprendre.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="tage-mage/calcul/index.html">Ouvrir la leçon</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="kicker">Étape 2 · Exercices</div>
+        <h3>Séance 1 — 10 questions</h3>
+        <p>
+          Quiz avec chrono (12 min). Tu cliques <em>Démarrer</em>, tu réponds,
+          puis <em>Corriger</em> pour voir les explications.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="tage-mage/calcul/seance-01.html">Faire les exercices</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="kicker">Étape 3 · Blancs (format officiel)</div>
+        <h3>Calcul 15 Q + Conditions min. 15 Q</h3>
+        <p>Sujets complets originaux, thèmes à forte chance de ressortir (matrice 2020–2025).</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="tage-mage/calcul/blanc-01.html">Blanc Calcul</a>
+          <a class="btn" href="tage-mage/conditions/blanc-01.html">Blanc CM</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="kicker">Ensuite · TOEIC</div>
+        <h3>Part 5 — Grammaire</h3>
+        <p>12 questions · 10 min. À intercaler après une séance TAGE.</p>
+        <div class="actions">
+          <a class="btn" href="toeic/part5-seance-01.html">Exercices TOEIC</a>
+          <a class="btn btn-ghost" href="tage-mage/tendances-2020-2025.html">Tendances</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" style="margin-top:1rem">
+      <h2>Comment ça marche (en 20 secondes)</h2>
+      <ol>
+        <li><strong>Leçon</strong> = pages à lire (méthodes).</li>
+        <li><strong>Exercices</strong> = questions à choix multiples + chronomètre.</li>
+        <li>Après « Corriger », les bonnes réponses et explications s’affichent sous chaque question.</li>
+        <li>Ton score est sauvegardé dans ce navigateur (barre de progression ci-dessous).</li>
+      </ol>
+      <p style="color:var(--muted);margin:0.8rem 0 0">
+        Le gros livre PDF <em>Le Grand Manuel</em> reste à part : on s’en sert pour approfondir, page par page.
+      </p>
+    </section>
+
+    <section class="grid-2" style="margin-top:1rem">
+      <div class="panel">
+        <h2>Tes scores (après les séances)</h2>
+        <p class="lede">Vide pour l’instant = normal, tu n’as pas encore fini d’exercices.</p>
+        <div class="progress-row"><span>Calcul</span><div class="bar" data-progress="tage.calcul"><span></span></div><strong data-pct>—</strong></div>
+        <div class="progress-row"><span>TOEIC Part 5</span><div class="bar" data-progress="toeic.part5"><span></span></div><strong data-pct>—</strong></div>
+      </div>
+      <div class="panel">
+        <h2>Objectifs</h2>
+        <p><strong>TOEIC</strong> ≥ 900 · mi-janvier 2027</p>
+        <p><strong>TAGE MAGE</strong> 400+ · fin janvier 2027</p>
+        <p style="color:var(--muted);font-size:.9rem">Objectifs de préparation, pas encore obtenus.</p>
+      </div>
+    </section>
+
+    <section class="panel" style="margin-top:1rem">
+      <h2>Bilan — fichier <code>progress.json</code></h2>
+      <p class="lede">
+        Après chaque séance : télécharge le JSON et remplace <code>data/progress.json</code> dans le projet.
+        Je pourrai alors lire ton niveau directement. Tu peux aussi coller le JSON dans le chat.
+      </p>
+      <pre id="bilan-text" style="white-space:pre-wrap;font-family:var(--font-mono);font-size:.9rem;margin:0 0 1rem;color:var(--slate)"></pre>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.75rem">
+        <button class="btn btn-primary" type="button" id="btn-download-json">Télécharger progress.json</button>
+        <button class="btn" type="button" id="btn-export-stats">Copier le JSON</button>
+      </div>
+      <p id="export-status" style="color:var(--muted);font-size:.9rem;margin:0 0 .5rem"></p>
+      <textarea id="export-area" readonly style="display:none;width:100%;min-height:160px;font-family:var(--font-mono);font-size:.8rem;padding:.75rem;border:1px solid var(--line);border-radius:8px"></textarea>
+    </section>
+
+    <section class="grid-2" style="margin-top:1rem">
+      <div class="panel">
+        <h2>Leçons terminées</h2>
+        <table class="table">
+          <thead><tr><th>Leçon</th><th>Date</th></tr></thead>
+          <tbody id="lesson-history"></tbody>
+        </table>
+      </div>
+      <div class="panel">
+        <h2>Historique exercices</h2>
+        <table class="table">
+          <thead><tr><th>Date</th><th>Module</th><th>Score</th><th>Durée</th></tr></thead>
+          <tbody id="session-history"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <p class="footer-note">
+      Les stats sont dans <strong>ce navigateur</strong> seulement. Pour que je corrige ton niveau : export → colle dans le chat.
+    </p>
+  </div>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

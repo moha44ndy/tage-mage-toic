@@ -1,0 +1,6 @@
+*.pdf
+.cursor/
+.DS_Store
+Thumbs.db
+agent-tools/
+*.zip
