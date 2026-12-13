@@ -21,8 +21,8 @@ const AST = (() => {
       part5: { attempts: 0, best: null, last: null },
     },
     targets: {
-      tageMage: 400,
-      toeic: 900,
+      tageMage: 440,
+      toeic: 945,
       confirmed: false,
     },
   });
@@ -219,9 +219,9 @@ const AST = (() => {
     }
 
     const targetEl = document.getElementById("target-tage");
-    if (targetEl) targetEl.textContent = `${state.targets.tageMage}+ / 600 (objectif, non confirmé comme définitif)`;
+    if (targetEl) targetEl.textContent = `${state.targets.tageMage}+ / 600 (objectif safe, non obtenu)`;
     const toeicEl = document.getElementById("target-toeic");
-    if (toeicEl) toeicEl.textContent = `≥ ${state.targets.toeic} (objectif)`;
+    if (toeicEl) toeicEl.textContent = `≥ ${state.targets.toeic} (objectif safe / C1, non obtenu)`;
 
     const lessonList = document.getElementById("lesson-history");
     if (lessonList) {
