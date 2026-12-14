@@ -318,6 +318,9 @@ const AST = (() => {
     if (!form || !questions?.length) return;
 
     let submitted = false;
+    /** Snapshot figé au clic / fin du chrono — ne plus relire le DOM ensuite */
+    let lockedAnswers = null;
+
     const timer = createTimer({
       totalSec: timerSec,
       el: timerEl,
@@ -325,6 +328,8 @@ const AST = (() => {
         if (!submitted) submit(true);
       },
     });
+
+    form.addEventListener("submit", (e) => e.preventDefault());
 
     form.innerHTML = questions
       .map((q, i) => {
@@ -336,7 +341,7 @@ const AST = (() => {
             </label>`
           )
           .join("");
-        return `<article class="question" data-index="${i}">
+        return `<article class="question" data-index="${i}" id="q-anchor-${i + 1}">
           <div class="q-num">Question ${i + 1}${q.topic ? ` · ${q.topic}` : ""}</div>
           <div class="prompt">${q.prompt}</div>
           <div class="choices">${choices}</div>
@@ -349,6 +354,7 @@ const AST = (() => {
       .join("");
 
     form.addEventListener("change", (e) => {
+      if (submitted) return;
       const input = e.target;
       if (input.type !== "radio") return;
       const q = Number(input.name.replace("q", ""));
@@ -362,10 +368,21 @@ const AST = (() => {
       timer.start();
       startBtn.disabled = true;
       if (submitBtn) submitBtn.disabled = false;
-      form.querySelector("input")?.focus();
     });
 
     const letter = (n) => (n == null || Number.isNaN(n) ? "—" : String.fromCharCode(65 + n));
+
+    function freezeAnswers() {
+      return questions.map((q, i) => {
+        const selected = form.querySelector(`input[name="q${i}"]:checked`);
+        const chosen = selected ? Number(selected.value) : null;
+        return {
+          chosen: Number.isFinite(chosen) ? chosen : null,
+          answer: q.answer,
+          ok: Number.isFinite(chosen) && chosen === q.answer,
+        };
+      });
+    }
 
     function submit(auto = false) {
       if (submitted) return;
@@ -373,20 +390,32 @@ const AST = (() => {
       timer.stop();
       if (submitBtn) submitBtn.disabled = true;
 
+      // 1) Figer immédiatement ce que tu as coché (avant tout changement d’affichage)
+      lockedAnswers = freezeAnswers();
+
+      // 2) Bloquer les radios pour qu’aucun clic / Enter ne change rien
+      form.querySelectorAll('input[type="radio"]').forEach((input) => {
+        input.disabled = true;
+      });
+      form.querySelectorAll(".choice").forEach((el) => el.classList.remove("selected"));
+
       let score = 0;
       const mistakes = [];
+
       questions.forEach((q, i) => {
+        const { chosen, ok } = lockedAnswers[i];
         const article = form.querySelector(`article.question[data-index="${i}"]`);
-        const selected = form.querySelector(`input[name="q${i}"]:checked`);
-        const chosen = selected ? Number(selected.value) : null;
-        const ok = chosen === q.answer;
         const numEl = article?.querySelector(".q-num");
 
+        const yours = document.createElement("div");
+        yours.className = "your-answer";
         if (ok) {
           score += 1;
           article?.classList.add("is-ok");
+          yours.classList.add("your-answer-ok");
+          yours.textContent = `Ta réponse (figée) : ${letter(chosen)} — correct.`;
           if (numEl) {
-            numEl.innerHTML = `Question ${i + 1}${q.topic ? ` · ${q.topic}` : ""} <span class="badge-result badge-ok">juste · ${letter(q.answer)}</span>`;
+            numEl.innerHTML = `Question ${i + 1}${q.topic ? ` · ${q.topic}` : ""} <span class="badge-result badge-ok">juste · ${letter(chosen)}</span>`;
           }
         } else {
           mistakes.push({
@@ -398,25 +427,25 @@ const AST = (() => {
             answerLabel: letter(q.answer),
           });
           article?.classList.add("is-err");
-          if (numEl) {
-            numEl.innerHTML = `Question ${i + 1}${q.topic ? ` · ${q.topic}` : ""} <span class="badge-result badge-err">erreur</span>`;
-          }
-          const yours = document.createElement("div");
-          yours.className = "your-answer";
           yours.textContent =
             chosen == null
               ? `Tu n’as pas répondu. Bonne réponse : ${letter(q.answer)}.`
-              : `Ta réponse : ${letter(chosen)}. Bonne réponse : ${letter(q.answer)}.`;
-          article?.querySelector(".choices")?.after(yours);
-
-          form.querySelectorAll(`.choice[data-q="${i}"]`).forEach((el) => {
-            const c = Number(el.getAttribute("data-c"));
-            if (c === q.answer) el.classList.add("correct");
-            if (chosen !== null && c === chosen) el.classList.add("wrong");
-          });
+              : `Ta réponse (figée) : ${letter(chosen)}. Bonne réponse : ${letter(q.answer)}.`;
+          if (numEl) {
+            numEl.innerHTML = `Question ${i + 1}${q.topic ? ` · ${q.topic}` : ""} <span class="badge-result badge-err">erreur</span>`;
+          }
           const corr = document.getElementById(`corr-${i}`);
           corr?.classList.add("show", "is-err");
         }
+
+        article?.querySelector(".choices")?.after(yours);
+
+        form.querySelectorAll(`.choice[data-q="${i}"]`).forEach((el) => {
+          const c = Number(el.getAttribute("data-c"));
+          if (c === q.answer) el.classList.add("correct");
+          if (chosen !== null && c === chosen && !ok) el.classList.add("wrong");
+          if (chosen !== null && c === chosen && ok) el.classList.add("yours-ok");
+        });
       });
 
       const durationSec = timer.getElapsed();
@@ -434,18 +463,16 @@ const AST = (() => {
               )
               .join("")}</ul>`
           : `<p>Aucune erreur.</p>`;
-        questions.forEach((_, i) => {
-          form.querySelector(`article[data-index="${i}"]`)?.setAttribute("id", `q-anchor-${i + 1}`);
-        });
         scoreEl.innerHTML = `
           <h2>${auto ? "Temps écoulé — " : ""}Résultat : ${score}/${questions.length} (${pct}%)</h2>
           <p>Durée : ${AST.formatTime(durationSec)} · ${mistakes.length} erreur(s) · Thèmes : ${weak}</p>
+          <p>Tes réponses ont été figées au moment de la validation — elles ne peuvent plus changer.</p>
           ${errHtml}
-          <button class="btn toggle-all" type="button" id="show-all-corr">Afficher aussi les questions justes</button>
+          <button class="btn toggle-all" type="button" id="show-all-corr">Déplier les questions justes</button>
         `;
         scoreEl.querySelector("#show-all-corr")?.addEventListener("click", (e) => {
           form.querySelectorAll(".question.is-ok").forEach((el) => {
-            el.classList.remove("is-ok");
+            el.classList.add("is-ok-expanded");
             const idx = el.getAttribute("data-index");
             document.getElementById(`corr-${idx}`)?.classList.add("show");
           });
@@ -455,7 +482,10 @@ const AST = (() => {
       }
     }
 
-    submitBtn?.addEventListener("click", () => submit(false));
+    submitBtn?.addEventListener("click", (e) => {
+      e.preventDefault();
+      submit(false);
+    });
   }
 
   return {

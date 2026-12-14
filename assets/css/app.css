@@ -227,9 +227,12 @@ button, input, select { font: inherit; }
   border-color: #b7d8c8;
   background: #f7fbf8;
 }
-.question.is-ok .choices { display: none; }
-.question.is-ok .prompt { display: none; }
-.question.is-ok .q-num { margin: 0; color: var(--ok); font-weight: 600; }
+/* Questions justes : on replie le détail, mais on garde « Ta réponse » visible */
+.question.is-ok:not(.is-ok-expanded) .choices,
+.question.is-ok:not(.is-ok-expanded) .prompt {
+  display: none;
+}
+.question.is-ok .q-num { color: var(--ok); font-weight: 600; }
 .question.is-err {
   border-color: var(--bad);
   background: #fffaf9;
@@ -250,6 +253,16 @@ button, input, select { font: inherit; }
   font-size: 0.95rem;
   color: var(--bad);
   font-weight: 600;
+}
+.your-answer-ok { color: var(--ok); }
+.choice.yours-ok {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+}
+.choice input:disabled { cursor: default; }
+.question.is-ok .your-answer,
+.question.is-err .your-answer {
+  display: block;
 }
 .correction.is-err {
   background: var(--bad-soft);
