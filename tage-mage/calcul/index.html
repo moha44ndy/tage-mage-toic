@@ -29,7 +29,8 @@
       </p>
       <div class="meta">
         <span class="chip">Type : leçon</span>
-        <span class="chip muted">Durée lecture ≈ 10–15 min</span>
+        <span class="chip muted">Durée lecture ≈ 20–25 min</span>
+        <span class="chip ok">Tier S + A</span>
       </div>
       <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem">
         <button class="btn" type="button" id="mark-lesson" data-lesson-id="calcul-methodes" data-lesson-title="Calcul — méthodes essentielles">Marquer la leçon terminée</button>
@@ -67,16 +68,92 @@
     </section>
 
     <section class="panel" style="margin-top:1rem">
-      <h2>4. Automatismes à mémoriser</h2>
+      <h2>4. Moyennes</h2>
       <div class="method-block">
-        <p>Carrés : 11²=121 … 20²=400 · Cubes utiles : 5³=125, 6³=216, 8³=512, 9³=729, 10³=1000.</p>
-        <p>Fractions ↔ % : 1/3≈33,3% · 1/6≈16,7% · 1/7≈14,3% · 1/8=12,5% · 1/9≈11,1%.</p>
-        <p>Divisibilité rapide : 3 (somme chiffres), 4 (2 derniers), 8 (3 derniers), 9 (somme), 11 (alternance).</p>
+        <p><strong>Simple</strong> : <span class="mono">(somme) / (effectif)</span>.</p>
+        <p><strong>Pondérée</strong> : <span class="mono">(Σ nᵢ · xᵢ) / (Σ nᵢ)</span>. Ex. : 3 notes à 12 et 2 notes à 16 → (3×12 + 2×16) / 5 = 68/5 = 13,6.</p>
+        <p><strong>Piège</strong> : si on te donne des moyennes de groupes de tailles différentes, ne fais jamais (m1+m2)/2 — pèse par les effectifs.</p>
+        <p>Cas spécial déjà vu : vitesse moyenne aller-retour = harmonique, pas arithmétique.</p>
       </div>
     </section>
 
     <section class="panel" style="margin-top:1rem">
-      <h2>5. Stratégie sous chrono</h2>
+      <h2>5. Intérêts</h2>
+      <div class="method-block">
+        <p><strong>Simple</strong> : <span class="mono">I = C × t × r</span> (r en décimal, t dans la même unité que le taux — souvent années). Capital final = C + I.</p>
+        <p><strong>Composé</strong> (moins fréquent) : <span class="mono">Cₙ = C × (1+r)ⁿ</span>. Si « intérêts annuels pendant 2 ans » sans précision → souvent composé.</p>
+        <p><strong>Piège temps</strong> : 18 mois = 1,5 an ; 6 mois à 4 % / an → r_période = 2 % si simple sur semestre, ou (1,04)^0,5 si composé annuel (rare au TAGE — reste sur simple sauf mention claire).</p>
+      </div>
+    </section>
+
+    <section class="panel" style="margin-top:1rem">
+      <h2>6. Équations &amp; systèmes (âges, prix, quantités)</h2>
+      <div class="method-block">
+        <p>Traduis en 1–2 inconnues. Âges : « dans n ans » → ajoute n aux deux ; « il y a n ans » → soustrait.</p>
+        <p>Prix : souvent <span class="mono">p₁x + p₂y = total</span> + une 2ᵉ relation (x+y, ou « autant de… »).</p>
+        <p>Sous chrono : si les réponses sont numériques, <strong>teste les choix</strong> (backsolving) avant d’ouvrir un système lourd.</p>
+      </div>
+    </section>
+
+    <section class="panel" style="margin-top:1rem">
+      <h2>7. Partage du travail</h2>
+      <div class="method-block">
+        <p>A fait le travail en a heures → débit <span class="mono">1/a</span> par heure. B en b heures → <span class="mono">1/b</span>.</p>
+        <p>Ensemble : <span class="mono">1/a + 1/b = 1/T</span> ⇒ <span class="mono">T = ab/(a+b)</span>.</p>
+        <p>Si A a déjà fait une fraction f du travail, reste <span class="mono">(1−f)</span> à faire au débit joint (ou au débit de B seul).</p>
+        <p>Variante machines / robinets : même logique (débits additifs ; fuite = débit négatif).</p>
+      </div>
+    </section>
+
+    <section class="panel" style="margin-top:1rem">
+      <h2>8. Conversions d’unités</h2>
+      <div class="method-block">
+        <p><strong>km/h ↔ m/s</strong> : ÷ 3,6 pour m/s · × 3,6 pour km/h. Ancres : 36 km/h = 10 m/s · 72 km/h = 20 m/s · 90 km/h = 25 m/s.</p>
+        <p>Minutes ↔ heures : 15 min = 0,25 h · 20 min = 1/3 h · 45 min = 0,75 h. Ne mélange jamais min et h dans la même formule.</p>
+        <p>Litres / m³ : 1 m³ = 1000 L. Aires / volumes : garde les unités homogènes avant de multiplier.</p>
+      </div>
+    </section>
+
+    <section class="panel" style="margin-top:1rem">
+      <h2>9. Divisibilité, PGCD, PPCM (version courte)</h2>
+      <div class="method-block">
+        <p>Critères : 2 (pair) · 3 (somme) · 4 (2 derniers) · 5 (0 ou 5) · 8 (3 derniers) · 9 (somme) · 11 (diff. alternée).</p>
+        <p><strong>PGCD</strong> : plus grand diviseur commun — utile pour simplifier fractions / « plus grand paquet ».</p>
+        <p><strong>PPCM</strong> : plus petit multiple commun — « tous les x et tous les y » (feux, rotations, rendez-vous).</p>
+        <p>Lien : <span class="mono">PGCD(a,b) × PPCM(a,b) = a × b</span> (a,b &gt; 0).</p>
+      </div>
+    </section>
+
+    <section class="panel" style="margin-top:1rem">
+      <h2>10. Backsolving (tester les réponses)</h2>
+      <div class="method-block">
+        <p>Quand l’énoncé est lourd mais les 5 choix sont nets : pars du <strong>milieu</strong> (souvent C), branche haut/bas.</p>
+        <p>Idéal pour : âges, « quel prix initial », pourcentages successifs inversés, systèmes 1 inconnue déguisée.</p>
+        <p>Si tu hésites entre algèbre et test : sous chrono, le test gagne souvent en 30–40 s.</p>
+      </div>
+    </section>
+
+    <section class="panel" style="margin-top:1rem">
+      <h2>11. Automatismes à mémoriser</h2>
+      <div class="method-block">
+        <p>Carrés : 11²=121 … 20²=400 · Cubes utiles : 5³=125, 6³=216, 8³=512, 9³=729, 10³=1000.</p>
+        <p>Fractions ↔ % : 1/3≈33,3% · 1/6≈16,7% · 1/7≈14,3% · 1/8=12,5% · 1/9≈11,1%.</p>
+        <p>% ↔ facteurs : +10% → ×1,1 · +25% → ×1,25 · −20% → ×0,8 · −12,5% → ×0,875.</p>
+      </div>
+    </section>
+
+    <section class="panel" style="margin-top:1rem">
+      <h2>12. Tier B — version 30 secondes</h2>
+      <div class="method-block">
+        <p><strong>Suite arithmétique</strong> : terme n = u₁ + (n−1)d · somme n termes = n×(1ʳᵉ+dernière)/2.</p>
+        <p><strong>Suite géométrique</strong> : terme n = u₁ × qⁿ⁻¹ · (somme si |q|≠1 : u₁(qⁿ−1)/(q−1)).</p>
+        <p><strong>Géo</strong> : Pythagore a²+b²=c² · aire triangle = (base×hauteur)/2 · cercle : 2πr / πr². Thalès seulement si figure claire.</p>
+        <p><strong>Proba élémentaire</strong> : cas favorables / cas possibles (équiprobabilité). Dés / pièces : énumère, ne force pas une formule.</p>
+      </div>
+    </section>
+
+    <section class="panel" style="margin-top:1rem">
+      <h2>13. Stratégie sous chrono</h2>
       <div class="method-block">
         <ol>
           <li>Lis la question finale <strong>avant</strong> de calculer (souvent on demande un écart, un % du total, etc.).</li>
@@ -85,8 +162,9 @@
           <li>Après la séance : classe chaque erreur en <em>concept</em> / <em>calcul</em> / <em>lecture</em>.</li>
         </ol>
       </div>
-      <div style="margin-top:1rem">
+      <div style="margin-top:1rem;display:flex;gap:.5rem;flex-wrap:wrap">
         <a class="btn btn-primary" href="seance-01.html">Passer à la Séance 1</a>
+        <a class="btn" href="essentiel.html">Voir priorités haute fréquence</a>
       </div>
     </section>
   </div>
