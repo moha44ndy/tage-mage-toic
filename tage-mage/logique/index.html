@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Logique — Méthodes | AST Prep 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,550;9..144,650&family=JetBrains+Mono:wght@500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/css/app.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">AST Prep <span>2027</span></div>
+      <nav class="nav">
+        <a href="../../index.html">Accueil</a>
+        <a class="active" href="../index.html">TAGE MAGE</a>
+        <a href="../../toeic/index.html">TOEIC</a>
+        <a href="../../plan.html">Plan</a>
+      </nav>
+    </header>
+
+    <div class="panel">
+      <h1>Leçon Logique — à lire d’abord</h1>
+      <p class="lede">
+        Sous-test 1 : 15 Q · 20 min. Tu cherches la <strong>règle</strong>, pas une formule scolaire.
+        Haute fréquence : suites numériques, suites de lettres, critères communs.
+      </p>
+      <div class="meta">
+        <span class="chip">Type : leçon</span>
+        <span class="chip muted">Lecture ≈ 10 min</span>
+        <span class="chip ok">Fort ROI patterns</span>
+      </div>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem">
+        <button class="btn" type="button" id="mark-lesson" data-lesson-id="logique-methodes" data-lesson-title="Logique — méthodes">Marquer la leçon terminée</button>
+        <a class="btn btn-primary" href="seance-01.html">Ensuite : exercices Séance 1</a>
+        <a class="btn btn-ghost" href="../index.html">← TAGE MAGE</a>
+      </div>
+    </div>
+
+    <section class="panel" style="margin-top:1rem">
+      <h2>1. Suites numériques — checklist rapide</h2>
+      <div class="method-block">
+        <p>Teste dans cet ordre (30 s max) :</p>
+        <ol>
+          <li><strong>Écarts</strong> constants → arithmétique.</li>
+          <li><strong>Écarts d’écarts</strong> (2ᵉ différences) → polynôme / accélération.</li>
+          <li><strong>Facteur</strong> ×k ou ×k puis +n (ex. ×2+1).</li>
+          <li><strong>Alternance</strong> de deux règles (pair / impair de la suite).</li>
+          <li><strong>Chiffres</strong> : somme, produit, lecture inversée, cubes/carrés cachés.</li>
+        </ol>
+        <p>Si rien en 60 s : élimine les choix absurdes, marque, reviens.</p>
+      </div>
+    </section>
+
+    <section class="panel" style="margin-top:1rem">
+      <h2>2. Suites de lettres</h2>
+      <div class="method-block">
+        <p>Place chaque lettre sur l’alphabet (A=1 … Z=26). Même checklist : +n, −n, +1/+2/+3, sauts de voyelles, miroir (A↔Z).</p>
+        <p>Ex. : A, C, F, J → écarts +2, +3, +4 → suivant +5 → <strong>O</strong>.</p>
+      </div>
+    </section>
+
+    <section class="panel" style="margin-top:1rem">
+      <h2>3. Critère commun / « l’intrus »</h2>
+      <div class="method-block">
+        <p>Quatre éléments, un ne suit pas la règle. Cherche une propriété <em>unique</em> partagée par 3 : divisibilité, nombre de lettres, voyelles, symétrie, pair/impair, etc.</p>
+        <p>Piège : plusieurs règles possibles — prends celle qui est <strong>la plus simple et sans exception</strong>.</p>
+      </div>
+    </section>
+
+    <section class="panel" style="margin-top:1rem">
+      <h2>4. Spatial (quand il y a une figure)</h2>
+      <div class="method-block">
+        <p>Rotation (90°/180°), symétrie, ajout/retrait d’un trait, déplacement d’un point. Compare case 1→2 puis applique 2→3.</p>
+        <p>Dans cette app (texte), on entraîne surtout numérique / lettres ; les blancs spatiaux viendront avec schémas.</p>
+      </div>
+    </section>
+
+    <section class="panel" style="margin-top:1rem">
+      <h2>5. Sous chrono</h2>
+      <div class="method-block">
+        <ol>
+          <li>Les 8–10 premières Q « pattern clair » d’abord.</li>
+          <li>Une suite qui résiste &gt; 70 s → passe (plus de −1 depuis 2025 : réponds quand même avant la fin).</li>
+          <li>Après séance : note la <em>règle</em> en 5 mots, pas seulement la bonne lettre.</li>
+        </ol>
+      </div>
+      <div style="margin-top:1rem">
+        <a class="btn btn-primary" href="seance-01.html">Passer à la Séance 1</a>
+      </div>
+    </section>
+  </div>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

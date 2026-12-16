@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Logique — Séance 1 | AST Prep 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,550;9..144,650&family=JetBrains+Mono:wght@500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/css/app.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">AST Prep <span>2027</span></div>
+      <nav class="nav">
+        <a href="../../index.html">Dashboard</a>
+        <a class="active" href="../index.html">TAGE MAGE</a>
+        <a href="../../toeic/index.html">TOEIC</a>
+        <a href="../../plan.html">Plan</a>
+      </nav>
+    </header>
+
+    <div class="session-header">
+      <div>
+        <h1 style="font-family:var(--font-display);margin:0 0 .35rem">Exercices Logique — Séance 1</h1>
+        <p style="margin:0;color:var(--slate)">Suites numériques, lettres, critère commun · 10 Q · 12 min</p>
+      </div>
+      <div class="timer" id="timer">12:00</div>
+    </div>
+
+    <div class="panel" style="margin-bottom:1rem">
+      <ol style="margin:0 0 .8rem;padding-left:1.2rem">
+        <li>Démarrer → répondre → Corriger.</li>
+        <li>Pour chaque erreur : écris la règle en une ligne.</li>
+      </ol>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+        <button class="btn btn-primary" id="start-session" type="button">1. Démarrer</button>
+        <button class="btn" id="submit-session" type="button" disabled>2. Corriger &amp; enregistrer</button>
+        <a class="btn btn-ghost" href="index.html">← Leçon</a>
+      </div>
+    </div>
+
+    <form id="quiz-form"></form>
+    <div class="scorebox" id="scorebox"></div>
+  </div>
+  <script src="../../assets/js/app.js"></script>
+  <script>
+    const QUESTIONS = [
+      {
+        topic: "Suite numérique",
+        prompt: "2 ; 5 ; 11 ; 23 ; ?  Quelle est la valeur suivante ?",
+        choices: ["35", "41", "47", "46", "53"],
+        answer: 2,
+        explanation: "Règle ×2 + 1 : 2→5, 5→11, 11→23, 23→<strong>47</strong>."
+      },
+      {
+        topic: "Suite numérique",
+        prompt: "3 ; 6 ; 18 ; 72 ; ?  Quelle est la valeur suivante ?",
+        choices: ["144", "216", "288", "360", "432"],
+        answer: 3,
+        explanation: "×2, ×3, ×4, puis ×5 : 72×5 = <strong>360</strong>."
+      },
+      {
+        topic: "Suite numérique",
+        prompt: "4 ; 7 ; 12 ; 19 ; 28 ; ?  Quelle est la valeur suivante ?",
+        choices: ["36", "37", "39", "40", "41"],
+        answer: 2,
+        explanation: "Écarts +3, +5, +7, +9 → suivant +11 : 28+11 = <strong>39</strong> (écarts impairs)."
+      },
+      {
+        topic: "Lettres",
+        prompt: "A ; C ; F ; J ; ?  Quelle lettre vient ensuite ?",
+        choices: ["M", "N", "O", "P", "L"],
+        answer: 2,
+        explanation: "Écarts +2, +3, +4 → +5 : J+5 = <strong>O</strong>."
+      },
+      {
+        topic: "Lettres",
+        prompt: "Z ; X ; U ; Q ; ?  Quelle lettre vient ensuite ?",
+        choices: ["L", "M", "N", "O", "P"],
+        answer: 0,
+        explanation: "Écarts −2, −3, −4 → −5 : Q−5 = <strong>L</strong>."
+      },
+      {
+        topic: "Critère commun",
+        prompt: "Quel est l’intrus ?  16 ; 25 ; 36 ; 48 ; 64",
+        choices: ["16", "25", "36", "48", "64"],
+        answer: 3,
+        explanation: "16, 25, 36, 64 sont des carrés (4², 5², 6², 8²). <strong>48</strong> n’est pas un carré."
+      },
+      {
+        topic: "Critère commun",
+        prompt: "Quel est l’intrus ?  POMME ; BANANE ; CAROTTE ; ORANGE ; RAISIN",
+        choices: ["POMME", "BANANE", "CAROTTE", "ORANGE", "RAISIN"],
+        answer: 2,
+        explanation: "Tous sont des fruits sauf <strong>CAROTTE</strong> (légume)."
+      },
+      {
+        topic: "Suite numérique",
+        prompt: "1 ; 1 ; 2 ; 3 ; 5 ; 8 ; ?  Quelle est la valeur suivante ?",
+        choices: ["11", "12", "13", "14", "15"],
+        answer: 2,
+        explanation: "Fibonacci : chaque terme = somme des deux précédents → 5+8 = <strong>13</strong>."
+      },
+      {
+        topic: "Suite numérique",
+        prompt: "10 ; 9 ; 16 ; 15 ; 22 ; 21 ; ?  Quelle est la valeur suivante ?",
+        choices: ["27", "28", "29", "30", "26"],
+        answer: 1,
+        explanation: "Alternance : −1 puis +7 : 10−1=9, 9+7=16, 16−1=15, 15+7=22, 22−1=21, 21+7 = <strong>28</strong>."
+      },
+      {
+        topic: "Lettres / chiffres",
+        prompt: "B2 ; D4 ; G7 ; K11 ; ?  Quelle est la suite ?",
+        choices: ["N14", "O15", "P16", "M13", "Q17"],
+        answer: 2,
+        explanation: "Lettres : +2, +3, +4 → +5 (K→P). Chiffres : 2,4,7,11 (+2,+3,+4) → +5 = 16. Donc <strong>P16</strong>."
+      }
+    ];
+
+    AST.initQuiz({
+      questions: QUESTIONS,
+      track: "tage",
+      module: "logique",
+      timerSec: 12 * 60,
+      formId: "quiz-form",
+      timerId: "timer",
+      scoreId: "scorebox"
+    });
+  </script>
+</body>
+</html>
