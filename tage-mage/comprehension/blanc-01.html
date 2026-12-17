@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Blanc Compréhension 01 | AST Prep 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,550;9..144,650&family=JetBrains+Mono:wght@500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/css/app.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">AST Prep <span>2027</span></div>
+      <nav class="nav">
+        <a href="../../index.html">Accueil</a>
+        <a class="active" href="../index.html">TAGE MAGE</a>
+        <a href="../../toeic/index.html">TOEIC</a>
+        <a href="../../plan.html">Plan</a>
+      </nav>
+    </header>
+
+    <div class="session-header">
+      <div>
+        <h1 style="font-family:var(--font-display);margin:0 0 .35rem">Blanc Compréhension 01</h1>
+        <p style="margin:0;color:var(--slate)">Format TAGE : <strong>3 textes</strong> · <strong>15 Q</strong> · <strong>20 min</strong> · ~5 Q / texte · textes originaux ~350–450 mots</p>
+      </div>
+      <div class="timer" id="timer">20:00</div>
+    </div>
+
+    <div class="panel" style="margin-bottom:1rem">
+      <p style="margin:0 0 .6rem">
+        Comme le jour J : ~6–7 min par texte. Survol → questions → retour ciblé.
+        Barème 2025 : <strong>+4 / 0</strong> → réponds à tout. Textes originaux (pas d’annales FNEGE).
+      </p>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+        <button class="btn btn-primary" id="start-session" type="button">1. Démarrer</button>
+        <button class="btn" id="submit-session" type="button" disabled>2. Corriger</button>
+        <a class="btn btn-ghost" href="index.html">← Méthode</a>
+        <a class="btn" href="seance-01.html">Séance courte</a>
+      </div>
+    </div>
+
+    <form id="quiz-form"></form>
+    <div class="scorebox" id="scorebox"></div>
+  </div>
+  <script src="../../assets/js/app.js"></script>
+  <script>
+    const TEXTE_1 = `
+      <p>L’essor des plateformes de livraison de repas a transformé le paysage urbain en moins d’une décennie. Ce qui était encore un service de niche au début des années 2010 est devenu, dans de nombreuses métropoles, un réflexe quotidien pour une partie des ménages et un canal de survie pour des restaurants fragilisés par la concurrence et, plus récemment, par les périodes de restriction sanitaire. Les plateformes mettent en avant la commodité : commander en quelques clics, suivre le livreur en temps réel, comparer les notes. Du côté des restaurateurs partenaires, l’argument commercial est clair — accéder à une clientèle qui ne serait pas entrée dans la salle — mais le prix de cette visibilité est élevé : commissions souvent comprises entre 15 % et 30 % du ticket, contraintes techniques, dépendance à un algorithme opaque qui décide de la place dans le classement.</p>
+      <p>Les critiques ne manquent pas. Les livreurs, fréquemment indépendants, portent une part importante du risque économique et physique : véhicule, assurance, aléas météo, intensité des courses aux heures de pointe. Les municipalités, elles, s’alarment de l’occupation de l’espace public, des stationnements sauvages et de la concurrence déloyale ressentie par certains commerces de proximité. Plusieurs villes européennes ont commencé à encadrer le secteur : zones de livraison, dialogue social, ou encore obligations de transparence sur les tarifs. Ces mesures restent disparates et souvent en retard sur la croissance du marché.</p>
+      <p>Il serait toutefois schématique de conclure que les plateformes ne créent que des perdants. Certains établissements, notamment ceux situés hors des axes passants, ont vu leur volume croître grâce à la livraison. Des consommateurs à mobilité réduite ou très contraints en temps y trouvent un service utile. La question n’est donc pas tant d’abolir le modèle que de répartir plus équitablement la valeur créée : entre plateforme, restaurant et livreur, et avec la collectivité qui finance routes, sécurité et régulation. Sans cette redistribution, le modèle restera politiquement fragile, même s’il demeure populaire auprès d’une clientèle pressée.</p>
+    `;
+
+    const TEXTE_2 = `
+      <p>Depuis le milieu des années 2010, l’idée d’une « semaine de quatre jours » a quitté le registre utopique pour entrer dans celui de l’expérimentation. Des entreprises privées, puis quelques administrations, ont testé une réduction du temps de travail hebdomadaire sans baisse de salaire, en échange d’une densification des journées restantes et d’une réorganisation des processus. Les promoteurs du dispositif insistent sur trois gains attendus : attractivité employeur, baisse de l’absentéisme, et maintien — voire hausse — de la productivité grâce à une meilleure concentration et à la suppression de réunions inutiles.</p>
+      <p>Les résultats publiés jusqu’ici sont contrastés. Dans des secteurs où la production se mesure surtout en livrables numériques (développement logiciel, conseil, communication), plusieurs essais rapportent une satisfaction élevée des salariés et une productivité globale stable. En revanche, dans les métiers de présence continue — hôpitaux, transports, commerce de détail, industrie en 3×8 — la semaine de quatre jours soulève immédiatement la question du remplacement : qui couvre le cinquième jour ? À quel coût ? Sans embauches supplémentaires ou sans réorganisation profonde des plannings, la charge bascule sur les équipes restantes, ce qui contredit l’objectif de bien-être.</p>
+      <p>Les économistes prudents rappellent aussi un point souvent escamoté dans le débat médiatique : réduire le temps de travail sans perte de salaire augmente le coût unitaire du travail si la productivité n’augmente pas dans la même proportion. Une entreprise exposée à une concurrence internationale forte ne peut pas toujours absorber ce surcoût. Dès lors, présenter la semaine de quatre jours comme une solution universelle revient à ignorer la diversité des modèles productifs. Elle peut être un outil pertinent dans certains contextes ; elle n’est pas une baguette magique pour l’ensemble de l’économie.</p>
+    `;
+
+    const TEXTE_3 = `
+      <p>Les données personnelles sont devenues une matière première de l’économie numérique. Publicité ciblée, tarification dynamique, scoring de crédit, recommandations de contenus : derrière ces services se trouvent des volumes massifs d’informations collectées, croisées et revendues, parfois à l’insu des utilisateurs. Le règlement européen sur la protection des données (RGPD), entré en application en 2018, a tenté d’imposer un cadre : consentement plus explicite, droit d’accès et d’effacement, sanctions financières pour les contrevenants. L’ambition était de rééquilibrer le rapport de force entre géants technologiques et citoyens.</p>
+      <p>Dans les faits, le bilan est mitigé. Beaucoup d’interfaces de consentement restent conçues pour orienter l’utilisateur vers l’acceptation maximale (« dark patterns »). Les autorités de contrôle, souvent sous-dotées, mettent des années à instruire les dossiers les plus complexes. Parallèlement, des modèles économiques entiers reposent encore sur la gratuité apparente du service contre l’exploitation des données. Tant que ce troc n’est pas clairement compris par le grand public, la régulation peinera à changer les comportements au quotidien.</p>
+      <p>Certains analystes estiment pourtant que le RGPD a eu un effet de signal : il a forcé les entreprises à cartographier leurs traitements, à nommer des responsables de la protection des données, et à intégrer la conformité dans la conception des produits. D’autres jugent ces progrès insuffisants face à l’intelligence artificielle, qui multiplie les usages secondaires des données et brouille la notion même de finalité initiale. La prochaine frontière ne sera peut-être plus seulement le consentement au moment de la collecte, mais la gouvernance des modèles entraînés sur ces données — avec des exigences de transparence et d’auditabilité encore balbutiantes.</p>
+    `;
+
+    const QUESTIONS = [
+      /* —— Texte 1 · 5 Q —— */
+      {
+        passageTitle: "Texte 1 — Plateformes de livraison",
+        passageKey: "1",
+        passage: TEXTE_1,
+        topic: "Idée principale",
+        prompt: "Quelle idée principale se dégage le mieux du texte 1 ?",
+        choices: [
+          "Les plateformes de livraison doivent être interdites en Europe.",
+          "Le modèle crée de la valeur mais reste fragile s’il ne redistribue pas équitablement les gains.",
+          "Les restaurateurs ne paient jamais de commission.",
+          "Seuls les livreurs bénéficient du système.",
+          "Les municipalités soutiennent unanimement le secteur."
+        ],
+        answer: 1,
+        explanation: "Conclusion : utile pour certains, mais <strong>redistribution</strong> nécessaire sinon fragilité politique. Pas d’interdiction totale."
+      },
+      {
+        passageTitle: "Texte 1 — Plateformes de livraison",
+        passageKey: "1",
+        passage: TEXTE_1,
+        topic: "Détail",
+        prompt: "Selon le texte, les commissions prélevées sur les restaurants partenaires sont souvent de l’ordre de :",
+        choices: ["5 % à 10 %", "10 % à 15 %", "15 % à 30 %", "30 % à 50 %", "Plus de 50 %"],
+        answer: 2,
+        explanation: "1ᵉʳ paragraphe : commissions souvent entre <strong>15 % et 30 %</strong>."
+      },
+      {
+        passageTitle: "Texte 1 — Plateformes de livraison",
+        passageKey: "1",
+        passage: TEXTE_1,
+        topic: "Selon l’auteur",
+        prompt: "Que pense l’auteur de la conclusion « les plateformes ne créent que des perdants » ?",
+        choices: [
+          "Il la partage entièrement.",
+          "Il la juge schématique / trop simple.",
+          "Il l’attribue aux livreurs uniquement.",
+          "Il dit que c’est la position officielle de l’UE.",
+          "Il affirme que c’est prouvé statistiquement."
+        ],
+        answer: 1,
+        explanation: "3ᵉ paragraphe : « Il serait toutefois <strong>schématique</strong> de conclure… »"
+      },
+      {
+        passageTitle: "Texte 1 — Plateformes de livraison",
+        passageKey: "1",
+        passage: TEXTE_1,
+        topic: "Inférence",
+        prompt: "On peut raisonnablement déduire que :",
+        choices: [
+          "Sans régulation ni redistribution, le succès commercial auprès des clients ne garantit pas la stabilité politique du modèle.",
+          "Tous les restaurants hors axes passants échouent sans livraison.",
+          "Les livreurs salariés n’existent nulle part.",
+          "Les notes des applications sont toujours fiables.",
+          "Les villes ont déjà harmonisé toutes leurs règles en Europe."
+        ],
+        answer: 0,
+        explanation: "Fin du texte : modèle <strong>populaire</strong> mais <strong>politiquement fragile</strong> sans redistribution."
+      },
+      {
+        passageTitle: "Texte 1 — Plateformes de livraison",
+        passageKey: "1",
+        passage: TEXTE_1,
+        topic: "Piège",
+        prompt: "Quelle affirmation va au-delà de ce que dit le texte ?",
+        choices: [
+          "Certaines villes commencent à encadrer le secteur.",
+          "Les livreurs indépendants portent une part importante du risque.",
+          "La livraison a aidé certains restaurants peu visibles en rue.",
+          "Supprimer toutes les plateformes améliorerait forcément le commerce de proximité.",
+          "Les commissions pèsent sur la rentabilité des partenaires."
+        ],
+        answer: 3,
+        explanation: "Le texte n’affirme pas qu’abolir les plateformes <strong>améliorerait forcément</strong> le commerce — il parle de redistribution, pas de suppression."
+      },
+
+      /* —— Texte 2 · 5 Q —— */
+      {
+        passageTitle: "Texte 2 — Semaine de quatre jours",
+        passageKey: "2",
+        passage: TEXTE_2,
+        topic: "Idée principale",
+        prompt: "Le texte 2 défend surtout l’idée que la semaine de quatre jours :",
+        choices: [
+          "Doit être imposée immédiatement à toute l’économie.",
+          "Est une utopie sans aucun essai concret.",
+          "Peut marcher dans certains contextes, mais n’est pas une solution universelle.",
+          "Augmente toujours le salaire sans condition.",
+          "Ne concerne que les hôpitaux."
+        ],
+        answer: 2,
+        explanation: "Conclusion : outil <strong>pertinent dans certains contextes</strong>, pas une baguette magique pour toute l’économie."
+      },
+      {
+        passageTitle: "Texte 2 — Semaine de quatre jours",
+        passageKey: "2",
+        passage: TEXTE_2,
+        topic: "Détail",
+        prompt: "Dans quels secteurs les essais rapportent-ils souvent une productivité globale stable avec une forte satisfaction ?",
+        choices: [
+          "Hôpitaux et 3×8 uniquement",
+          "Développement logiciel, conseil, communication (livrables numériques)",
+          "Agriculture exclusive",
+          "Transports publics seulement",
+          "Commerce de détail en magasin"
+        ],
+        answer: 1,
+        explanation: "2ᵉ paragraphe : secteurs à <strong>livrables numériques</strong> (dev, conseil, com)."
+      },
+      {
+        passageTitle: "Texte 2 — Semaine de quatre jours",
+        passageKey: "2",
+        passage: TEXTE_2,
+        topic: "Selon l’auteur / économistes",
+        prompt: "Selon les économistes « prudents » cités, que se passe-t-il si on réduit le temps de travail sans baisse de salaire et sans hausse proportionnelle de productivité ?",
+        choices: [
+          "Le coût unitaire du travail diminue forcément.",
+          "Le coût unitaire du travail augmente.",
+          "La concurrence internationale disparaît.",
+          "L’absentéisme double toujours.",
+          "Les réunions inutiles sont interdites par la loi."
+        ],
+        answer: 1,
+        explanation: "3ᵉ paragraphe : cela <strong>augmente le coût unitaire</strong> du travail si la productivité ne suit pas."
+      },
+      {
+        passageTitle: "Texte 2 — Semaine de quatre jours",
+        passageKey: "2",
+        passage: TEXTE_2,
+        topic: "Inférence",
+        prompt: "Pourquoi la semaine de quatre jours est-elle plus délicate dans les métiers de présence continue ?",
+        choices: [
+          "Parce que les salariés refusent toujours d’être payés.",
+          "Parce qu’il faut couvrir le jour non travaillé, souvent via embauches ou plannings, sinon la charge bascule.",
+          "Parce que la loi interdit le télétravail dans ces métiers.",
+          "Parce que la productivité numérique y est maximale.",
+          "Parce que les promoteurs du dispositif l’ont exclu par principe idéologique uniquement."
+        ],
+        answer: 1,
+        explanation: "2ᵉ paragraphe : question du <strong>remplacement</strong> du 5ᵉ jour ; sinon charge sur les autres."
+      },
+      {
+        passageTitle: "Texte 2 — Semaine de quatre jours",
+        passageKey: "2",
+        passage: TEXTE_2,
+        topic: "Titre",
+        prompt: "Quel titre conviendrait le mieux au texte 2 ?",
+        choices: [
+          "La fin définitive du travail salarié",
+          "Semaine de quatre jours : promesses, limites et contextes",
+          "Pourquoi tous les hôpitaux doivent passer à quatre jours",
+          "L’échec total des expérimentations numériques",
+          "Comment supprimer toutes les réunions en entreprise"
+        ],
+        answer: 1,
+        explanation: "Couvre essais, contrastes sectoriels et prudence économique — sans extrême."
+      },
+
+      /* —— Texte 3 · 5 Q —— */
+      {
+        passageTitle: "Texte 3 — Données personnelles & RGPD",
+        passageKey: "3",
+        passage: TEXTE_3,
+        topic: "Idée principale",
+        prompt: "Quelle formulation résume le mieux le texte 3 ?",
+        choices: [
+          "Le RGPD a résolu définitivement tous les problèmes de vie privée.",
+          "Le RGPD a posé un cadre utile mais insuffisant face aux pratiques et à l’IA ; la gouvernance des données reste un chantier.",
+          "Il faut supprimer toute publicité en ligne.",
+          "Les autorités de contrôle ont trop de moyens.",
+          "Le consentement des utilisateurs est toujours parfaitement éclairé."
+        ],
+        answer: 1,
+        explanation: "Bilan <strong>mitigé</strong> + signal positif partiel + défi IA / gouvernance des modèles."
+      },
+      {
+        passageTitle: "Texte 3 — Données personnelles & RGPD",
+        passageKey: "3",
+        passage: TEXTE_3,
+        topic: "Détail",
+        prompt: "En quelle année le RGPD est-il entré en application, d’après le texte ?",
+        choices: ["2016", "2017", "2018", "2020", "2022"],
+        answer: 2,
+        explanation: "1ᵉʳ paragraphe : entré en application en <strong>2018</strong>."
+      },
+      {
+        passageTitle: "Texte 3 — Données personnelles & RGPD",
+        passageKey: "3",
+        passage: TEXTE_3,
+        topic: "Vocabulaire",
+        prompt: "Dans le texte, les « dark patterns » désignent surtout :",
+        choices: [
+          "Des virus informatiques.",
+          "Des interfaces conçues pour pousser à l’acceptation maximale du consentement.",
+          "Des amendes du régulateur.",
+          "Des modèles d’IA open source.",
+          "Des fichiers Excel de conformité."
+        ],
+        answer: 1,
+        explanation: "2ᵉ paragraphe : interfaces de consentement orientant vers l’<strong>acceptation maximale</strong>."
+      },
+      {
+        passageTitle: "Texte 3 — Données personnelles & RGPD",
+        passageKey: "3",
+        passage: TEXTE_3,
+        topic: "Selon le texte",
+        prompt: "Quel effet positif du RGPD certains analystes reconnaissent-ils ?",
+        choices: [
+          "La disparition de la publicité ciblée.",
+          "L’obligation pour les entreprises de cartographier les traitements et d’intégrer davantage la conformité.",
+          "Le remplacement de toutes les autorités nationales par une police mondiale des données.",
+          "La gratuité réelle des services numériques sans contrepartie.",
+          "L’interdiction totale de l’intelligence artificielle."
+        ],
+        answer: 1,
+        explanation: "3ᵉ paragraphe : cartographier les traitements, DPO, conformité dans la conception."
+      },
+      {
+        passageTitle: "Texte 3 — Données personnelles & RGPD",
+        passageKey: "3",
+        passage: TEXTE_3,
+        topic: "Inférence",
+        prompt: "Selon la fin du texte, quelle évolution du débat se profile ?",
+        choices: [
+          "Se concentrer uniquement sur le consentement au clic, sans autre exigence.",
+          "Élargir le sujet à la gouvernance et à l’auditabilité des modèles entraînés sur les données.",
+          "Abandonner toute régulation européenne.",
+          "Interdire le droit d’effacement.",
+          "Limiter le RGPD aux seules banques."
+        ],
+        answer: 1,
+        explanation: "Dernière phrase : au-delà du consentement de collecte → <strong>gouvernance / auditabilité</strong> des modèles."
+      }
+    ];
+
+    AST.initQuiz({
+      questions: QUESTIONS,
+      track: "tage",
+      module: "comprehension",
+      timerSec: 20 * 60,
+      formId: "quiz-form",
+      timerId: "timer",
+      scoreId: "scorebox"
+    });
+  </script>
+</body>
+</html>
