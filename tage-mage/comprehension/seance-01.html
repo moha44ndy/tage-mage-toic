@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Compréhension — Séance 1 | AST Prep 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,550;9..144,650&family=JetBrains+Mono:wght@500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/css/app.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">AST Prep <span>2027</span></div>
+      <nav class="nav">
+        <a href="../../index.html">Dashboard</a>
+        <a class="active" href="../index.html">TAGE MAGE</a>
+        <a href="../../toeic/index.html">TOEIC</a>
+        <a href="../../plan.html">Plan</a>
+      </nav>
+    </header>
+
+    <div class="session-header">
+      <div>
+        <h1 style="font-family:var(--font-display);margin:0 0 .35rem">Compréhension — Séance 1</h1>
+        <p style="margin:0;color:var(--slate)">2 textes · 10 Q · 14 min · applique la méthode (survol → questions → retour ciblé)</p>
+      </div>
+      <div class="timer" id="timer">14:00</div>
+    </div>
+
+    <div class="panel" style="margin-bottom:1rem">
+      <ol style="margin:0 0 .8rem;padding-left:1.2rem">
+        <li>Si besoin : <a href="index.html">relis la leçon</a> (5 gestes).</li>
+        <li>Démarrer → pour chaque texte : survol court, puis questions.</li>
+        <li>Corriger → note 2 erreurs types (inférence / détail / extrême…).</li>
+      </ol>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+        <button class="btn btn-primary" id="start-session" type="button">1. Démarrer</button>
+        <button class="btn" id="submit-session" type="button" disabled>2. Corriger &amp; enregistrer</button>
+        <a class="btn btn-ghost" href="index.html">← Leçon</a>
+      </div>
+    </div>
+
+    <form id="quiz-form"></form>
+    <div class="scorebox" id="scorebox"></div>
+    <p class="footer-note">Textes et questions originaux pour l’entraînement (pas d’annales FNEGE).</p>
+  </div>
+  <script src="../../assets/js/app.js"></script>
+  <script>
+    const TEXTE_A = `
+      <p>Depuis une décennie, plusieurs grandes villes européennes ont réduit la place de la voiture en centre-ville : voies réservées aux bus, pistes cyclables continues, péages urbains ou zones à faibles émissions. Les élus mettent en avant la qualité de l’air, le bruit et la sécurité des piétons. Les commerçants, eux, craignent souvent une baisse de fréquentation, surtout lorsque les parkings de proximité disparaissent sans alternative claire.</p>
+      <p>Les études disponibles ne disent pas toutes la même chose. Là où le report modal vers les transports collectifs est accompagné d’une offre fréquente et lisible, l’activité commerciale se maintient souvent après une période d’adaptation. En revanche, lorsque la restriction automobile arrive sans renforcement du réseau, les clients motorisés se reportent vers des zones périphériques mieux accessibles en voiture. Le résultat dépend donc moins du « symbole » politique que de la cohérence du dispositif.</p>
+      <p>L’auteur de ces lignes estime qu’il est illusoire d’opposer systématiquement écologie et commerce. Une politique de mobilité réussie traite la rue comme un espace partagé : elle réduit la circulation de transit, mais préserve l’accès pour livraisons, personnes à mobilité réduite et clients qui n’ont pas d’autre choix. Sans cette nuance, le débat public reste bloqué entre deux caricatures — la ville « sans voitures » et le refus de tout changement.</p>
+    `;
+
+    const TEXTE_B = `
+      <p>Le télétravail s’est installé dans de nombreuses entreprises de services après la période des confinements. Certains dirigeants y voient un levier d’attractivité : moins de temps de transport, possibilité d’élargir le vivier de recrutement hors de la métropole. D’autres soulignent une perte de transmission informelle — ces échanges de couloir qui accélèrent l’apprentissage des juniors et la coordination entre équipes.</p>
+      <p>Les données internes d’une banque européenne, citées dans un rapport sectoriel de 2024, suggèrent que la productivité individuelle sur des tâches standardisées n’a pas chuté avec deux jours de télétravail par semaine. En revanche, les projets transverses (lancement de produit, refonte informatique) ont pris plus de temps lorsque les équipes ne se croisaient presque plus en présentiel. La conclusion du rapport n’est pas un retour au bureau cinq jours sur cinq, mais une hybridation cadrée : présence obligatoire pour les phases de conception collective, flexibilité pour l’exécution.</p>
+      <p>Il serait donc abusif d’affirmer que « le télétravail détruit la culture d’entreprise » ou, à l’inverse, qu’il « convient à tous les métiers ». Tout dépend de la nature des tâches et de la capacité du management à organiser des moments de collaboration réelle, plutôt que de multiplier les visioconférences sans ordre du jour.</p>
+    `;
+
+    const QUESTIONS = [
+      {
+        passageTitle: "Texte A — Mobilité urbaine",
+        passageKey: "A",
+        passage: TEXTE_A,
+        topic: "Idée principale",
+        prompt: "Quelle idée principale se dégage le mieux du texte A ?",
+        choices: [
+          "Il faut interdire toute voiture en centre-ville pour sauver le commerce.",
+          "Les restrictions automobiles réussissent surtout si elles s’accompagnent d’une offre de mobilité cohérente.",
+          "Les commerçants ont toujours tort de s’inquiéter.",
+          "Les études prouvent que l’activité commerciale augmente toujours après un péage urbain.",
+          "La qualité de l’air n’est qu’un prétexte politique."
+        ],
+        answer: 1,
+        explanation: "Le fil conducteur : le résultat dépend de la <strong>cohérence</strong> (report modal + offre), pas du symbole. A/C/D/E sont trop absolus ou contredits."
+      },
+      {
+        passageTitle: "Texte A — Mobilité urbaine",
+        passageKey: "A",
+        passage: TEXTE_A,
+        topic: "Selon l’auteur",
+        prompt: "Selon l’auteur, que faut-il éviter dans le débat public ?",
+        choices: [
+          "Toute mesure écologique en ville.",
+          "La caricature entre « ville sans voitures » et refus total du changement.",
+          "L’accès des livraisons au centre-ville.",
+          "Le renforcement des transports collectifs.",
+          "La publication d’études contradictoires."
+        ],
+        answer: 1,
+        explanation: "Dernier paragraphe : sans nuance, le débat reste bloqué entre <strong>deux caricatures</strong>."
+      },
+      {
+        passageTitle: "Texte A — Mobilité urbaine",
+        passageKey: "A",
+        passage: TEXTE_A,
+        topic: "Détail",
+        prompt: "D’après le texte, que se passe-t-il souvent si la restriction automobile arrive sans renforcement du réseau ?",
+        choices: [
+          "Les piétons désertent le centre.",
+          "Les clients motorisés se reportent vers la périphérie.",
+          "Les bus deviennent gratuits automatiquement.",
+          "Les commerces doublent leur chiffre d’affaires.",
+          "Les élus abandonnent les pistes cyclables."
+        ],
+        answer: 1,
+        explanation: "2ᵉ paragraphe : report vers des <strong>zones périphériques</strong> mieux accessibles en voiture."
+      },
+      {
+        passageTitle: "Texte A — Mobilité urbaine",
+        passageKey: "A",
+        passage: TEXTE_A,
+        topic: "Inférence",
+        prompt: "On peut raisonnablement déduire du texte que :",
+        choices: [
+          "Un péage urbain échoue toujours.",
+          "Préserver certains accès (livraisons, PMR) peut faire partie d’une politique écologique crédible.",
+          "Les commerçants préfèrent forcément les pistes cyclables.",
+          "Les études européennes sont toutes favorables aux voitures.",
+          "La sécurité des piétons n’intéresse pas les élus."
+        ],
+        answer: 1,
+        explanation: "L’auteur parle d’espace partagé qui <strong>préserve</strong> livraisons / PMR / clients sans alternative — compatible avec une politique écologique nuancée."
+      },
+      {
+        passageTitle: "Texte A — Mobilité urbaine",
+        passageKey: "A",
+        passage: TEXTE_A,
+        topic: "Piège",
+        prompt: "Quelle affirmation est un piège « vrai ailleurs » mais non supportée comme thèse du texte ?",
+        choices: [
+          "Le report modal accompagné d’une bonne offre aide souvent l’activité commerciale à se maintenir.",
+          "Les élus mettent en avant air, bruit et sécurité.",
+          "Le vélo est le seul moyen de transport d’avenir en Europe.",
+          "Sans alternative claire, les commerçants s’inquiètent.",
+          "L’auteur refuse l’opposition systématique écologie / commerce."
+        ],
+        answer: 2,
+        explanation: "Le texte ne dit nulle part que le vélo est le <strong>seul</strong> avenir. Les autres choix reformulent le texte."
+      },
+      {
+        passageTitle: "Texte B — Télétravail",
+        passageKey: "B",
+        passage: TEXTE_B,
+        topic: "Idée principale",
+        prompt: "Le texte B défend surtout l’idée que :",
+        choices: [
+          "Le télétravail doit être interdit.",
+          "Le télétravail convient uniformément à tous les métiers.",
+          "L’efficacité du télétravail dépend des tâches et d’une organisation hybride cadrée.",
+          "Seules les banques européennes peuvent télétravailler.",
+          "Les visioconférences remplacent avantageusement toute collaboration."
+        ],
+        answer: 2,
+        explanation: "Conclusion : ni « détruit tout » ni « convient à tous » — tout dépend des <strong>tâches</strong> et du cadrage hybride."
+      },
+      {
+        passageTitle: "Texte B — Télétravail",
+        passageKey: "B",
+        passage: TEXTE_B,
+        topic: "Détail",
+        prompt: "Selon le rapport cité, qu’observe-t-on avec deux jours de télétravail par semaine ?",
+        choices: [
+          "Une chute nette de la productivité individuelle sur tâches standardisées.",
+          "Pas de chute de cette productivité individuelle, mais plus de temps sur les projets transverses si peu de présentiel.",
+          "Un retour obligatoire à cinq jours au bureau.",
+          "La disparition totale de la culture d’entreprise.",
+          "Un recrutement uniquement local."
+        ],
+        answer: 1,
+        explanation: "2ᵉ paragraphe : productivité individuelle <strong>pas chutée</strong> ; projets transverses <strong>plus longs</strong> sans croisements."
+      },
+      {
+        passageTitle: "Texte B — Télétravail",
+        passageKey: "B",
+        passage: TEXTE_B,
+        topic: "Selon l’auteur",
+        prompt: "Que recommande implicitement la conclusion du rapport (telle que présentée) ?",
+        choices: [
+          "Présentiel pour la conception collective, flexibilité pour l’exécution.",
+          "Télétravail exclusif pour les juniors.",
+          "Suppression des phases de conception.",
+          "Recrutement uniquement en métropole.",
+          "Interdiction des visioconférences."
+        ],
+        answer: 0,
+        explanation: "Hybridation cadrée : <strong>présence</strong> pour conception collective, <strong>flexibilité</strong> pour l’exécution."
+      },
+      {
+        passageTitle: "Texte B — Télétravail",
+        passageKey: "B",
+        passage: TEXTE_B,
+        topic: "Vocabulaire",
+        prompt: "Dans le 1ᵉʳ paragraphe, « vivier de recrutement » désigne surtout :",
+        choices: [
+          "Un bassin de candidats potentiels.",
+          "Un local de formation interne.",
+          "Un logiciel de paie.",
+          "Un parking d’entreprise.",
+          "Un comité d’éthique."
+        ],
+        answer: 0,
+        explanation: "Élargir le <strong>vivier</strong> = accéder à plus de candidats, y compris hors métropole."
+      },
+      {
+        passageTitle: "Texte B — Télétravail",
+        passageKey: "B",
+        passage: TEXTE_B,
+        topic: "Inférence",
+        prompt: "Quelle conclusion serait une extrapolation excessive (donc à éviter) ?",
+        choices: [
+          "Les tâches standardisées supportent mieux le télétravail partiel que certains projets transverses.",
+          "Le management joue un rôle dans la qualité de la collaboration à distance.",
+          "Le télétravail est forcément préférable au présentiel pour toute la finance européenne.",
+          "Des visioconférences sans ordre du jour peuvent être peu utiles.",
+          "L’attractivité employeur peut passer par moins de temps de transport."
+        ],
+        answer: 2,
+        explanation: "Le texte refuse les absolus ; « forcément préférable pour toute la finance » dépasse largement ce qui est dit."
+      }
+    ];
+
+    AST.initQuiz({
+      questions: QUESTIONS,
+      track: "tage",
+      module: "comprehension",
+      timerSec: 14 * 60,
+      formId: "quiz-form",
+      timerId: "timer",
+      scoreId: "scorebox"
+    });
+  </script>
+</body>
+</html>

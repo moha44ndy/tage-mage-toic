@@ -331,6 +331,7 @@ const AST = (() => {
 
     form.addEventListener("submit", (e) => e.preventDefault());
 
+    let lastPassageKey = null;
     form.innerHTML = questions
       .map((q, i) => {
         const choices = q.choices
@@ -341,7 +342,17 @@ const AST = (() => {
             </label>`
           )
           .join("");
-        return `<article class="question" data-index="${i}" id="q-anchor-${i + 1}">
+        const passageKey = q.passageKey || q.passageTitle || null;
+        let passageBlock = "";
+        if (q.passage && passageKey !== lastPassageKey) {
+          lastPassageKey = passageKey;
+          const title = q.passageTitle || "Texte";
+          passageBlock = `<div class="passage" id="passage-${i}">
+            <div class="passage-title">${title}</div>
+            <div class="passage-body">${q.passage}</div>
+          </div>`;
+        }
+        return `${passageBlock}<article class="question" data-index="${i}" id="q-anchor-${i + 1}">
           <div class="q-num">Question ${i + 1}${q.topic ? ` · ${q.topic}` : ""}</div>
           <div class="prompt">${q.prompt}</div>
           <div class="choices">${choices}</div>

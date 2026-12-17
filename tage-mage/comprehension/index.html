@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Compréhension de textes — Méthode | AST Prep 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,550;9..144,650&family=JetBrains+Mono:wght@500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/css/app.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">AST Prep <span>2027</span></div>
+      <nav class="nav">
+        <a href="../../index.html">Accueil</a>
+        <a class="active" href="../index.html">TAGE MAGE</a>
+        <a href="../../toeic/index.html">TOEIC</a>
+        <a href="../../plan.html">Plan</a>
+      </nav>
+    </header>
+
+    <div class="panel">
+      <h1>Compréhension — comment s’y prendre</h1>
+      <p class="lede">
+        15 Q · 20 min, plusieurs textes parfois longs. <strong>Tout lire mot à mot d’abord = piège.</strong>
+        Tu lis pour répondre, pas pour « finir le texte ».
+      </p>
+      <div class="meta">
+        <span class="chip">Type : leçon</span>
+        <span class="chip muted">Lecture ≈ 12–15 min</span>
+        <span class="chip ok">Méthode anti-chrono</span>
+      </div>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem">
+        <button class="btn" type="button" id="mark-lesson" data-lesson-id="comprehension-methodes" data-lesson-title="Compréhension — méthode">Marquer la leçon terminée</button>
+        <a class="btn btn-primary" href="seance-01.html">Ensuite : test Séance 1</a>
+      </div>
+    </div>
+
+    <section class="panel" style="margin-top:1rem">
+      <h2>1. Le vrai problème</h2>
+      <div class="method-block">
+        <p>Sous chrono, lire intégralement 2–3 textes puis attaquer les questions te fait souvent <strong>perdre 4–6 minutes</strong> sans score.</p>
+        <p>Objectif : localiser l’info / l’intention de l’auteur, pas tout mémoriser.</p>
+        <p>Barème 2025 : +4 / 0 → à la fin, <strong>aucune case vide</strong> même si tu as survolé.</p>
+      </div>
+    </section>
+
+    <section class="panel" style="margin-top:1rem">
+      <h2>2. Méthode en 5 gestes (à répéter à chaque texte)</h2>
+      <div class="method-block">
+        <ol>
+          <li><strong>Survol 40–60 s</strong> : titre s’il y en a un, 1ʳᵉ phrase de chaque paragraphe, dernière phrase du texte. Tu sors avec : sujet + angle (pour / contre / constat / solution).</li>
+          <li><strong>Lis les questions du texte</strong> (toutes) avant le détail. Souligne mentalement : « selon l’auteur », « on peut inférer », « titre », « signifie ».</li>
+          <li><strong>Classe vite</strong> : détail factuel (chiffre, date, nom) vs idée / intention. Les détails → retour ciblé dans le paragraphe. Les idées → survol + 1ʳᵉ/dernière phrases.</li>
+          <li><strong>Relis seulement le passage utile</strong> (souvent 2–5 lignes). Vérifie que la réponse n’ajoute rien hors texte.</li>
+          <li><strong>Élimine</strong> : trop absolu, hors sujet, contraire au ton, vrai dans la vie mais pas dit ici.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="panel" style="margin-top:1rem">
+      <h2>3. Types de questions (et où chercher)</h2>
+      <table class="table">
+        <thead><tr><th>Type</th><th>Indices</th><th>Où lire</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Idée principale / titre</strong></td>
+            <td>« Le texte porte sur », « meilleur titre »</td>
+            <td>Survol + conclusion ; pas un détail d’un seul paragraphe</td>
+          </tr>
+          <tr>
+            <td><strong>Selon l’auteur</strong></td>
+            <td>« L’auteur estime », « selon le texte »</td>
+            <td>Formulations d’opinion / jugement ; attention aux exemples ≠ thèse</td>
+          </tr>
+          <tr>
+            <td><strong>Inférence</strong></td>
+            <td>« On peut déduire », « il est probable que »</td>
+            <td>Ce qui découle <em>nécessairement</em> — pas une extrapolation large</td>
+          </tr>
+          <tr>
+            <td><strong>Détail / repérage</strong></td>
+            <td>Chiffre, nom, date, « pourquoi X »</td>
+            <td>Scan mots-clés → paragraphe → 2 phrases autour</td>
+          </tr>
+          <tr>
+            <td><strong>Vocabulaire en contexte</strong></td>
+            <td>« Dans le texte, X signifie »</td>
+            <td>Remplace par chaque choix dans la phrase ; garde le sens local</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="lede" style="margin-top:.75rem">Tendance récente (prépas) : moins de pur repérage, plus d’intention / inférence / « selon l’auteur ».</p>
+    </section>
+
+    <section class="panel" style="margin-top:1rem">
+      <h2>4. Budget temps réaliste</h2>
+      <div class="method-block">
+        <p>20 min / 15 Q ≈ <strong>80 s / question</strong>, mais les textes sont partagés.</p>
+        <p>Repère utile : <strong>~5–6 min par texte</strong> (survol + ses questions), quitte à laisser 1 Q dure et y revenir.</p>
+        <p>Si un texte est très long : survol strict, questions d’abord, <em>jamais</em> lecture linéaire complète avant d’avoir vu les Q.</p>
+        <p>3 minutes avant la fin : cases vides → élimine 2 choix, coche, passe.</p>
+      </div>
+    </section>
+
+    <section class="panel" style="margin-top:1rem">
+      <h2>5. Pièges classiques</h2>
+      <div class="method-block">
+        <p><strong>Piège « vrai dans le monde »</strong> : une affirmation correcte en général mais absente / non supportée par le texte → fausse ici.</p>
+        <p><strong>Piège extrême</strong> : « toujours », « uniquement », « jamais » — souvent trop fort par rapport au texte nuancé.</p>
+        <p><strong>Piège exemple</strong> : l’auteur illustre avec un cas ; la thèse n’est pas « tout le monde fait X ».</p>
+        <p><strong>Piège contraire</strong> : reformulation qui inverse le sens (surtout avec négations / concessions « certes… mais »).</p>
+        <p><strong>Piège détail brillant</strong> : titre / idée principale ne doit pas être un chiffre isolé du milieu du texte.</p>
+      </div>
+    </section>
+
+    <section class="panel" style="margin-top:1rem">
+      <h2>6. Routine d’entraînement (mesurable)</h2>
+      <div class="method-block">
+        <ol>
+          <li>Chronomètre toujours (même en entraînement).</li>
+          <li>Après correction, classe chaque erreur : <em>lecture trop lente</em> / <em>mauvais type de Q</em> / <em>inférence trop large</em> / <em>piège extrême</em>.</li>
+          <li>Relis seulement les 2–3 phrases qui justifient la bonne réponse — ancre le réflexe « preuve dans le texte ».</li>
+        </ol>
+      </div>
+      <div style="margin-top:1rem;display:flex;gap:.5rem;flex-wrap:wrap">
+        <a class="btn btn-primary" href="seance-01.html">Passer au test Séance 1</a>
+        <a class="btn btn-ghost" href="../index.html">← TAGE MAGE</a>
+      </div>
+    </section>
+  </div>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>
