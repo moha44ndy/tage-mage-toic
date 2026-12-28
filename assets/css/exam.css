@@ -1,0 +1,91 @@
+body.exam-lock { overflow: hidden; }
+body.exam-running { background: #f3efe6; }
+body.exam-running .topbar { display: none; }
+
+.exam-cover .consigne-list { margin: 0.4rem 0 0; padding-left: 1.2rem; }
+.exam-cover .consigne-list li { margin: 0.35rem 0; }
+
+.exam-check {
+  display: flex;
+  gap: 0.65rem;
+  align-items: flex-start;
+  margin: 1rem 0;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fffef9;
+}
+.exam-check input { margin-top: 0.25rem; }
+
+.exam-shell { display: none; }
+.exam-shell.active { display: block; }
+
+.exam-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 0.9rem;
+  margin-bottom: 0.9rem;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 10px;
+}
+.exam-bar .exam-title { font-family: var(--font-display); font-size: 1.05rem; }
+.exam-bar .exam-sub { color: #d5dde6; font-size: 0.88rem; }
+.exam-clocks { display: flex; gap: 0.6rem; align-items: center; }
+.exam-clocks .timer { font-size: 1.25rem; }
+.exam-clocks .clock-label { font-size: 0.72rem; color: #9aabbb; letter-spacing: 0.04em; text-transform: uppercase; }
+
+.exam-layout {
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: 1rem;
+  align-items: start;
+}
+.exam-side { position: sticky; top: 5.4rem; }
+.grille {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.35rem;
+}
+.grille button {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 6px;
+  padding: 0.35rem 0;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+}
+.grille button.answered { background: var(--accent-soft); border-color: var(--accent); }
+.grille button.current { outline: 2px solid var(--ink); }
+
+.brouillon {
+  width: 100%;
+  min-height: 180px;
+  margin-top: 0.6rem;
+  padding: 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  resize: vertical;
+}
+
+.exam-wait, .exam-brief, .exam-lock-panel {
+  max-width: 42rem;
+}
+.exam-result table { width: 100%; }
+.exam-hide-topics .q-num .topic-live { display: none; }
+
+.exam-paper .question { background: #fffef9; }
+
+@media (max-width: 900px) {
+  .exam-layout { grid-template-columns: 1fr; }
+  .exam-side { position: static; }
+}

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TAGE MAGE — blanc complet 2 h | AST Prep 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,550;9..144,650&family=JetBrains+Mono:wght@500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/app.css" />
+  <link rel="stylesheet" href="../assets/css/exam.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">AST Prep <span>2027</span></div>
+      <nav class="nav">
+        <a href="../index.html">Accueil</a>
+        <a href="../tage-mage/index.html">TAGE MAGE</a>
+        <a href="index.html">Examens</a>
+      </nav>
+    </header>
+
+    <div id="exam-cover" class="panel exam-cover">
+      <h1>TAGE MAGE — convocation d’entraînement</h1>
+      <p class="lede">Tu composes comme devant ta feuille. Sujet original. Ce n’est pas une session FNEGE.</p>
+      <ul class="consigne-list">
+        <li>Durée des épreuves : <strong>2 h</strong> (6 × 20 min). Les consignes entre sous-tests ne consomment pas les 20 min.</li>
+        <li>Ordre imposé : 1 Compréhension · 2 Calcul · 3 Raisonnement · 4 Conditions minimales · 5 Expression · 6 Logique.</li>
+        <li>90 questions, 5 choix, une seule bonne réponse.</li>
+        <li>Calculatrice <strong>interdite</strong>. Téléphone rangé. Brouillon autorisé (zone à droite).</li>
+        <li>Tu ne reviens pas à un sous-test terminé. Tu n’ouvres pas le suivant avant la fin des 20 min.</li>
+        <li>Barème d’entraînement 2025 : bonne réponse +4, sinon 0. Score ramené sur 600.</li>
+        <li>Objectif safe de préparation : 440+ (non obtenu).</li>
+      </ul>
+      <label class="exam-check">
+        <input type="checkbox" id="exam-agree" />
+        <span>J’ai un crayon / brouillon, pas de calculatrice, et je m’engage à enchaîner les 6 sous-tests sans pause longue.</span>
+      </label>
+      <button class="btn btn-primary" type="button" id="exam-start" disabled>Entrer en salle et commencer</button>
+      <a class="btn btn-ghost" href="index.html">Retour</a>
+    </div>
+
+    <div id="exam-shell" class="exam-shell">
+      <div class="exam-bar">
+        <div>
+          <div class="exam-title" id="exam-live-title">TAGE MAGE</div>
+          <div class="exam-sub" id="exam-live-sub">En attente</div>
+        </div>
+        <div class="exam-clocks">
+          <div>
+            <div class="clock-label">Sous-test</div>
+            <div class="timer" id="exam-timer">20:00</div>
+          </div>
+          <div>
+            <div class="clock-label">Épreuves</div>
+            <div class="timer" id="exam-global">00:00</div>
+          </div>
+        </div>
+      </div>
+      <div class="exam-layout">
+        <div id="exam-stage"></div>
+        <aside class="exam-side panel">
+          <strong>Grille</strong>
+          <div class="grille" id="exam-grille"></div>
+          <p style="margin:.8rem 0 .3rem;font-size:.85rem;color:var(--muted)">Brouillon (non noté)</p>
+          <textarea class="brouillon" id="exam-brouillon" placeholder="Calculs, schémas…"></textarea>
+        </aside>
+      </div>
+    </div>
+  </div>
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/exam.js?v=3"></script>
+  <script src="../data/exam-tage-mage-01.js"></script>
+  <script>
+    ExamEngine.initExam(window.EXAM_TAGE_MAGE_01);
+  </script>
+</body>
+</html>

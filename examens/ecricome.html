@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ECRICOME — TAGE MAGE 2 h | AST Prep 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,550;9..144,650&family=JetBrains+Mono:wght@500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/app.css" />
+  <link rel="stylesheet" href="../assets/css/exam.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">AST Prep <span>2027</span></div>
+      <nav class="nav">
+        <a href="../index.html">Accueil</a>
+        <a href="../tage-mage/index.html">TAGE MAGE</a>
+        <a href="index.html">Examens</a>
+      </nav>
+    </header>
+
+    <div id="exam-cover" class="panel exam-cover">
+      <h1>ECRICOME Tremplin Bac+3 — épreuve de 2 h</h1>
+      <p class="lede">
+        Pour un candidat Bac+3, ECRICOME n’organise pas d’écrit type prépa (résumé, maths 4 h).
+        L’épreuve d’aptitude de <strong>2 h</strong> exigée par KEDGE et NEOMA est le <strong>TAGE MAGE</strong>
+        (mêmes règles FNEGE). Sujet original distinct du blanc TAGE MAGE 01.
+      </p>
+      <ul class="consigne-list">
+        <li>Même format jour J : 6 sous-tests · 90 Q · 20 min · ordre imposé · pas de calculatrice.</li>
+        <li>Pas de retour en arrière. Si tu as fini, tu attends la fin du temps.</li>
+        <li>Le TOEIC et les oraux (anglais 20 min, entretien) sont d’autres épreuves — hors de ces 2 h.</li>
+        <li>Score d’entraînement /600, pas un score officiel. Objectif safe TAGE : 440+.</li>
+      </ul>
+      <label class="exam-check">
+        <input type="checkbox" id="exam-agree" />
+        <span>Je compose dans les conditions TAGE MAGE / session ECRICOME : brouillon oui, calculatrice non, 6 sous-tests d’affilée.</span>
+      </label>
+      <button class="btn btn-primary" type="button" id="exam-start" disabled>Entrer en salle et commencer</button>
+      <a class="btn btn-ghost" href="index.html">Retour</a>
+    </div>
+
+    <div id="exam-shell" class="exam-shell">
+      <div class="exam-bar">
+        <div>
+          <div class="exam-title" id="exam-live-title">ECRICOME · TAGE MAGE</div>
+          <div class="exam-sub" id="exam-live-sub">En attente</div>
+        </div>
+        <div class="exam-clocks">
+          <div>
+            <div class="clock-label">Sous-test</div>
+            <div class="timer" id="exam-timer">20:00</div>
+          </div>
+          <div>
+            <div class="clock-label">Épreuves</div>
+            <div class="timer" id="exam-global">00:00</div>
+          </div>
+        </div>
+      </div>
+      <div class="exam-layout">
+        <div id="exam-stage"></div>
+        <aside class="exam-side panel">
+          <strong>Grille</strong>
+          <div class="grille" id="exam-grille"></div>
+          <p style="margin:.8rem 0 .3rem;font-size:.85rem;color:var(--muted)">Brouillon (non noté)</p>
+          <textarea class="brouillon" id="exam-brouillon" placeholder="Calculs, schémas…"></textarea>
+        </aside>
+      </div>
+    </div>
+  </div>
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/exam.js?v=3"></script>
+  <script src="../data/exam-ecricome-01.js"></script>
+  <script>
+    ExamEngine.initExam(window.EXAM_ECRICOME_01);
+  </script>
+</body>
+</html>
